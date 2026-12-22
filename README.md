@@ -6,7 +6,7 @@ A short-range radar. A servo sweeps through 180 degrees while a laser distance s
 
 ![A hand moves in front of the sensor and the light turns from green to red](docs/demo.gif)
 
-*A hand comes into range and sets off the alarm. Played at 2x speed. [Watch the full demo](docs/demo.mp4) (no sound).*
+*A hand comes into range and sets off the alarm. Played at 2x speed. Recorded with an earlier version of the code. [Watch the full demo](docs/demo.mp4) (no sound).*
 
 ## Behavior
 
