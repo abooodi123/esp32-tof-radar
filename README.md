@@ -1,10 +1,12 @@
 # ESP32-S3 Time-of-Flight Radar
 
-A short-range radar on an ESP32-S3. A servo sweeps through 180 degrees while a laser time-of-flight sensor looks for anything within one meter and raises an alarm. The firmware is split into six FreeRTOS tasks around one state machine.
+A short-range radar. A servo sweeps through 180 degrees while a laser distance sensor looks for anything within one meter and raises an alarm. Six FreeRTOS tasks share the work around one state machine.
 
-![The alarm state: the on-board LED is red while an object is in range](docs/alarm.jpg)
+**Built with:** C++ (Arduino), FreeRTOS, ESP32-S3, VL53L4CD time-of-flight sensor, PlatformIO
 
-[Watch the demo video](docs/demo.mp4) (2x speed, no sound)
+![A hand moves in front of the sensor and the light turns from green to red](docs/demo.gif)
+
+*A hand comes into range and sets off the alarm. Played at 2x speed. [Watch the full demo](docs/demo.mp4) (no sound).*
 
 ## Behavior
 
@@ -20,7 +22,7 @@ A button switches between `READY` and `ACTIVE`, and also cancels an alarm. The s
 ## Design
 
 ```mermaid
-flowchart LR
+flowchart TB
     ISR[Button interrupt] -- semaphore --> BTN[Button task]
     BTN -- semaphore --> SM[State manager]
     TOF[Sensor task] -- mutex-protected reading --> SM
